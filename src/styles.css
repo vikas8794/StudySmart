@@ -1,0 +1,80 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+}
+
+.container {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+  text-align: center;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 16px 32px;
+  border-bottom: 1px solid #ddd;
+}
+
+.navbar h4 {
+  margin: 0;
+  font-weight: bold;
+}
+
+.btn {
+  padding: 10px 20px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.btn-primary {
+  background-color: #4e73df;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #3753c7;
+}
+
+.btn-danger {
+  background-color: #e74a3b;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+.btn-info {
+  background-color: #36b9cc;
+  color: white;
+}
+
+.btn-info:hover {
+  background-color: #2a96a5;
+}
+
+.btn-warning {
+  background-color: #f6c23e;
+  color: black;
+}
+
+.btn-warning:hover {
+  background-color: #dda20a;
+}
+
+input[type="file"] {
+  margin-top: 20px;
+  font-size: 16px;
+}

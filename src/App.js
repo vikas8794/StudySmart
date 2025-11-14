@@ -1,24 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+import { signOut } from "firebase/auth";
+import { useState } from "react";
+import { auth } from "./services/Auth";
+import Login from "./components/Login";
+import Navbar from "./components/Navbar";
+import PDFUpload from "./components/PDFUpload";
+import ChoicePanel from "./components/ChoicePanel";
+import QuizGenerator from "./components/QuizGenerator";
+import FlashcardGenerator from "./components/FlashCardGenerator";
 
 function App() {
+  const [user, setUser] = useState(null);
+  const [pdfText, setPdfText] = useState("");
+  const [step, setStep] = useState("upload");
+  const [choice, setChoice] = useState("");
+
+  const handleLogout = () => {
+    signOut(auth).then(() => setUser(null));
+  };
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Navbar user={user} onLogout={handleLogout} />
+      <div className="container">
+        {!user ? (
+          <Login setUser={setUser} />
+        ) : step === "upload" ? (
+          <PDFUpload setText={setPdfText} onNext={() => setStep("choice")} />
+        ) : step === "choice" ? (
+          <ChoicePanel
+            onSelect={(val) => {
+              setChoice(val);
+              setStep("generate");
+            }}
+            onBack={() => setStep("upload")}
+          />
+        ) : choice === "quiz" ? (
+          <QuizGenerator text={pdfText} onBack={() => setStep("choice")} />
+        ) : (
+          <FlashcardGenerator text={pdfText} onBack={() => setStep("choice")} />
+        )}
+      </div>
+    </>
   );
 }
 
